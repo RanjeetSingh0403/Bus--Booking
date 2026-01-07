@@ -1,0 +1,11 @@
+{
+  "AppSyncApiName": "busbooking",
+  "DynamoDBBillingMode": "PAY_PER_REQUEST",
+  "DynamoDBEnableServerSideEncryption": false,
+  "AuthCognitoUserPoolId": {
+    "Fn::GetAtt": [
+      "authbusbookingbb8b9b6c",
+      "Outputs.UserPoolId"
+    ]
+  }
+}

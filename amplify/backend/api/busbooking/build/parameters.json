@@ -1,0 +1,13 @@
+{
+    "AppSyncApiName": "busbooking",
+    "DynamoDBBillingMode": "PAY_PER_REQUEST",
+    "DynamoDBEnableServerSideEncryption": false,
+    "AuthCognitoUserPoolId": {
+        "Fn::GetAtt": [
+            "authbusbookingbb8b9b6c",
+            "Outputs.UserPoolId"
+        ]
+    },
+    "S3DeploymentBucket": "amplify-busbooking-dev-e2a8f-deployment",
+    "S3DeploymentRootKey": "amplify-appsync-files/92b47afa7cc384d6e1d55e83444c0dc3145a0125"
+}

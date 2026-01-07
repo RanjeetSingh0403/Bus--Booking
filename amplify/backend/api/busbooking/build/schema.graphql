@@ -1,0 +1,452 @@
+type Bus {
+  id: ID!
+  name: String!
+  source: String!
+  destination: String!
+  departureTime: AWSDateTime!
+  arrivalTime: AWSDateTime!
+  totalSeats: Int!
+  availableSeats: Int!
+  price: Float!
+  bookings(createdAt: ModelStringKeyConditionInput, filter: ModelBookingFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelBookingConnection
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  owner: String
+}
+
+type User {
+  id: ID!
+  username: String!
+  email: AWSEmail!
+  phone: String
+  bookings(createdAt: ModelStringKeyConditionInput, filter: ModelBookingFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelBookingConnection
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  owner: String
+}
+
+type Booking {
+  id: ID!
+  busID: ID!
+  userID: ID!
+  seatNumber: Int!
+  bookingTime: AWSDateTime!
+  status: String!
+  bus: Bus
+  user: User
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  owner: String
+}
+
+input ModelStringInput {
+  ne: String
+  eq: String
+  le: String
+  lt: String
+  ge: String
+  gt: String
+  contains: String
+  notContains: String
+  between: [String]
+  beginsWith: String
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+  size: ModelSizeInput
+}
+
+input ModelIntInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelFloatInput {
+  ne: Float
+  eq: Float
+  le: Float
+  lt: Float
+  ge: Float
+  gt: Float
+  between: [Float]
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelBooleanInput {
+  ne: Boolean
+  eq: Boolean
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelIDInput {
+  ne: ID
+  eq: ID
+  le: ID
+  lt: ID
+  ge: ID
+  gt: ID
+  contains: ID
+  notContains: ID
+  between: [ID]
+  beginsWith: ID
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+  size: ModelSizeInput
+}
+
+input ModelSubscriptionStringInput {
+  ne: String
+  eq: String
+  le: String
+  lt: String
+  ge: String
+  gt: String
+  contains: String
+  notContains: String
+  between: [String]
+  beginsWith: String
+  in: [String]
+  notIn: [String]
+}
+
+input ModelSubscriptionIntInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+  in: [Int]
+  notIn: [Int]
+}
+
+input ModelSubscriptionFloatInput {
+  ne: Float
+  eq: Float
+  le: Float
+  lt: Float
+  ge: Float
+  gt: Float
+  between: [Float]
+  in: [Float]
+  notIn: [Float]
+}
+
+input ModelSubscriptionBooleanInput {
+  ne: Boolean
+  eq: Boolean
+}
+
+input ModelSubscriptionIDInput {
+  ne: ID
+  eq: ID
+  le: ID
+  lt: ID
+  ge: ID
+  gt: ID
+  contains: ID
+  notContains: ID
+  between: [ID]
+  beginsWith: ID
+  in: [ID]
+  notIn: [ID]
+}
+
+enum ModelAttributeTypes {
+  binary
+  binarySet
+  bool
+  list
+  map
+  number
+  numberSet
+  string
+  stringSet
+  _null
+}
+
+input ModelSizeInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+}
+
+enum ModelSortDirection {
+  ASC
+  DESC
+}
+
+type ModelBusConnection {
+  items: [Bus]!
+  nextToken: String
+}
+
+input ModelBusFilterInput {
+  id: ModelIDInput
+  name: ModelStringInput
+  source: ModelStringInput
+  destination: ModelStringInput
+  departureTime: ModelStringInput
+  arrivalTime: ModelStringInput
+  totalSeats: ModelIntInput
+  availableSeats: ModelIntInput
+  price: ModelFloatInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelBusFilterInput]
+  or: [ModelBusFilterInput]
+  not: ModelBusFilterInput
+  owner: ModelStringInput
+}
+
+type Query {
+  getBus(id: ID!): Bus
+  listBuses(filter: ModelBusFilterInput, limit: Int, nextToken: String): ModelBusConnection
+  getUser(id: ID!): User
+  listUsers(filter: ModelUserFilterInput, limit: Int, nextToken: String): ModelUserConnection
+  getBooking(id: ID!): Booking
+  listBookings(filter: ModelBookingFilterInput, limit: Int, nextToken: String): ModelBookingConnection
+  bookingsByBusIDAndCreatedAt(busID: ID!, createdAt: ModelStringKeyConditionInput, sortDirection: ModelSortDirection, filter: ModelBookingFilterInput, limit: Int, nextToken: String): ModelBookingConnection
+  bookingsByUserIDAndCreatedAt(userID: ID!, createdAt: ModelStringKeyConditionInput, sortDirection: ModelSortDirection, filter: ModelBookingFilterInput, limit: Int, nextToken: String): ModelBookingConnection
+}
+
+input ModelBusConditionInput {
+  name: ModelStringInput
+  source: ModelStringInput
+  destination: ModelStringInput
+  departureTime: ModelStringInput
+  arrivalTime: ModelStringInput
+  totalSeats: ModelIntInput
+  availableSeats: ModelIntInput
+  price: ModelFloatInput
+  and: [ModelBusConditionInput]
+  or: [ModelBusConditionInput]
+  not: ModelBusConditionInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  owner: ModelStringInput
+}
+
+input CreateBusInput {
+  id: ID
+  name: String!
+  source: String!
+  destination: String!
+  departureTime: AWSDateTime!
+  arrivalTime: AWSDateTime!
+  totalSeats: Int!
+  availableSeats: Int!
+  price: Float!
+}
+
+input UpdateBusInput {
+  id: ID!
+  name: String
+  source: String
+  destination: String
+  departureTime: AWSDateTime
+  arrivalTime: AWSDateTime
+  totalSeats: Int
+  availableSeats: Int
+  price: Float
+}
+
+input DeleteBusInput {
+  id: ID!
+}
+
+type Mutation {
+  createBus(input: CreateBusInput!, condition: ModelBusConditionInput): Bus
+  updateBus(input: UpdateBusInput!, condition: ModelBusConditionInput): Bus
+  deleteBus(input: DeleteBusInput!, condition: ModelBusConditionInput): Bus
+  createUser(input: CreateUserInput!, condition: ModelUserConditionInput): User
+  updateUser(input: UpdateUserInput!, condition: ModelUserConditionInput): User
+  deleteUser(input: DeleteUserInput!, condition: ModelUserConditionInput): User
+  createBooking(input: CreateBookingInput!, condition: ModelBookingConditionInput): Booking
+  updateBooking(input: UpdateBookingInput!, condition: ModelBookingConditionInput): Booking
+  deleteBooking(input: DeleteBookingInput!, condition: ModelBookingConditionInput): Booking
+}
+
+input ModelSubscriptionBusFilterInput {
+  id: ModelSubscriptionIDInput
+  name: ModelSubscriptionStringInput
+  source: ModelSubscriptionStringInput
+  destination: ModelSubscriptionStringInput
+  departureTime: ModelSubscriptionStringInput
+  arrivalTime: ModelSubscriptionStringInput
+  totalSeats: ModelSubscriptionIntInput
+  availableSeats: ModelSubscriptionIntInput
+  price: ModelSubscriptionFloatInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionBusFilterInput]
+  or: [ModelSubscriptionBusFilterInput]
+  owner: ModelStringInput
+}
+
+type Subscription {
+  onCreateBus(filter: ModelSubscriptionBusFilterInput, owner: String): Bus @aws_subscribe(mutations: ["createBus"])
+  onUpdateBus(filter: ModelSubscriptionBusFilterInput, owner: String): Bus @aws_subscribe(mutations: ["updateBus"])
+  onDeleteBus(filter: ModelSubscriptionBusFilterInput, owner: String): Bus @aws_subscribe(mutations: ["deleteBus"])
+  onCreateUser(filter: ModelSubscriptionUserFilterInput, owner: String): User @aws_subscribe(mutations: ["createUser"])
+  onUpdateUser(filter: ModelSubscriptionUserFilterInput, owner: String): User @aws_subscribe(mutations: ["updateUser"])
+  onDeleteUser(filter: ModelSubscriptionUserFilterInput, owner: String): User @aws_subscribe(mutations: ["deleteUser"])
+  onCreateBooking(filter: ModelSubscriptionBookingFilterInput, owner: String): Booking @aws_subscribe(mutations: ["createBooking"])
+  onUpdateBooking(filter: ModelSubscriptionBookingFilterInput, owner: String): Booking @aws_subscribe(mutations: ["updateBooking"])
+  onDeleteBooking(filter: ModelSubscriptionBookingFilterInput, owner: String): Booking @aws_subscribe(mutations: ["deleteBooking"])
+}
+
+type ModelUserConnection {
+  items: [User]!
+  nextToken: String
+}
+
+input ModelUserFilterInput {
+  id: ModelIDInput
+  username: ModelStringInput
+  email: ModelStringInput
+  phone: ModelStringInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelUserFilterInput]
+  or: [ModelUserFilterInput]
+  not: ModelUserFilterInput
+  owner: ModelStringInput
+}
+
+input ModelUserConditionInput {
+  username: ModelStringInput
+  email: ModelStringInput
+  phone: ModelStringInput
+  and: [ModelUserConditionInput]
+  or: [ModelUserConditionInput]
+  not: ModelUserConditionInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  owner: ModelStringInput
+}
+
+input CreateUserInput {
+  id: ID
+  username: String!
+  email: AWSEmail!
+  phone: String
+}
+
+input UpdateUserInput {
+  id: ID!
+  username: String
+  email: AWSEmail
+  phone: String
+}
+
+input DeleteUserInput {
+  id: ID!
+}
+
+input ModelSubscriptionUserFilterInput {
+  id: ModelSubscriptionIDInput
+  username: ModelSubscriptionStringInput
+  email: ModelSubscriptionStringInput
+  phone: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionUserFilterInput]
+  or: [ModelSubscriptionUserFilterInput]
+  owner: ModelStringInput
+}
+
+type ModelBookingConnection {
+  items: [Booking]!
+  nextToken: String
+}
+
+input ModelBookingFilterInput {
+  id: ModelIDInput
+  busID: ModelIDInput
+  userID: ModelIDInput
+  seatNumber: ModelIntInput
+  bookingTime: ModelStringInput
+  status: ModelStringInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelBookingFilterInput]
+  or: [ModelBookingFilterInput]
+  not: ModelBookingFilterInput
+  owner: ModelStringInput
+}
+
+input ModelBookingConditionInput {
+  busID: ModelIDInput
+  userID: ModelIDInput
+  seatNumber: ModelIntInput
+  bookingTime: ModelStringInput
+  status: ModelStringInput
+  createdAt: ModelStringInput
+  and: [ModelBookingConditionInput]
+  or: [ModelBookingConditionInput]
+  not: ModelBookingConditionInput
+  updatedAt: ModelStringInput
+  owner: ModelStringInput
+}
+
+input CreateBookingInput {
+  id: ID
+  busID: ID!
+  userID: ID!
+  seatNumber: Int!
+  bookingTime: AWSDateTime!
+  status: String!
+  createdAt: AWSDateTime
+}
+
+input UpdateBookingInput {
+  id: ID!
+  busID: ID
+  userID: ID
+  seatNumber: Int
+  bookingTime: AWSDateTime
+  status: String
+  createdAt: AWSDateTime
+}
+
+input DeleteBookingInput {
+  id: ID!
+}
+
+input ModelSubscriptionBookingFilterInput {
+  id: ModelSubscriptionIDInput
+  busID: ModelSubscriptionIDInput
+  userID: ModelSubscriptionIDInput
+  seatNumber: ModelSubscriptionIntInput
+  bookingTime: ModelSubscriptionStringInput
+  status: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionBookingFilterInput]
+  or: [ModelSubscriptionBookingFilterInput]
+  owner: ModelStringInput
+}
+
+input ModelStringKeyConditionInput {
+  eq: String
+  le: String
+  lt: String
+  ge: String
+  gt: String
+  between: [String]
+  beginsWith: String
+}

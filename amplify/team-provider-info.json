@@ -1,0 +1,23 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-busbooking-dev-e2a8f-authRole",
+      "UnauthRoleArn": "arn:aws:iam::396913730078:role/amplify-busbooking-dev-e2a8f-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::396913730078:role/amplify-busbooking-dev-e2a8f-authRole",
+      "Region": "ap-south-1",
+      "DeploymentBucketName": "amplify-busbooking-dev-e2a8f-deployment",
+      "UnauthRoleName": "amplify-busbooking-dev-e2a8f-unauthRole",
+      "StackName": "amplify-busbooking-dev-e2a8f",
+      "StackId": "arn:aws:cloudformation:ap-south-1:396913730078:stack/amplify-busbooking-dev-e2a8f/94ce93a0-4d1a-11f0-b02f-0a71c873bfb3",
+      "AmplifyAppId": "d27ki2z40tggse"
+    },
+    "categories": {
+      "auth": {
+        "busbookingbb8b9b6c": {}
+      },
+      "api": {
+        "busbooking": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# Bus Booking GraphQL Schema (Cognito User Pool Auth Only)
+
+type Bus @model @auth(rules: [{ allow: owner }, { allow: groups, groups: ["Admin"] }]) {
+  id: ID!
+  name: String!
+  source: String!
+  destination: String!
+  departureTime: AWSDateTime!
+  arrivalTime: AWSDateTime!
+  totalSeats: Int!
+  availableSeats: Int!
+  price: Float!
+  bookings: [Booking] @hasMany(indexName: "byBus", fields: ["id"])
+}
+
+type User @model @auth(rules: [{ allow: owner }, { allow: groups, groups: ["Admin"] }]) {
+  id: ID!
+  username: String!
+  email: AWSEmail!
+  phone: String
+  bookings: [Booking] @hasMany(indexName: "byUser", fields: ["id"])
+}
+
+type Booking @model @auth(rules: [{ allow: owner }, { allow: groups, groups: ["Admin"] }]) {
+  id: ID!
+  busID: ID! @index(name: "byBus", sortKeyFields: ["createdAt"])
+  userID: ID! @index(name: "byUser", sortKeyFields: ["createdAt"])
+  seatNumber: Int!
+  bookingTime: AWSDateTime!
+  status: String!
+  bus: Bus @belongsTo(fields: ["busID"])
+  user: User @belongsTo(fields: ["userID"])
+  createdAt: AWSDateTime!
+}

@@ -1,0 +1,89 @@
+{
+  "providers": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-busbooking-dev-e2a8f-authRole",
+      "UnauthRoleArn": "arn:aws:iam::396913730078:role/amplify-busbooking-dev-e2a8f-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::396913730078:role/amplify-busbooking-dev-e2a8f-authRole",
+      "Region": "ap-south-1",
+      "DeploymentBucketName": "amplify-busbooking-dev-e2a8f-deployment",
+      "UnauthRoleName": "amplify-busbooking-dev-e2a8f-unauthRole",
+      "StackName": "amplify-busbooking-dev-e2a8f",
+      "StackId": "arn:aws:cloudformation:ap-south-1:396913730078:stack/amplify-busbooking-dev-e2a8f/94ce93a0-4d1a-11f0-b02f-0a71c873bfb3",
+      "AmplifyAppId": "d27ki2z40tggse"
+    }
+  },
+  "api": {
+    "busbooking": {
+      "service": "AppSync",
+      "providerPlugin": "awscloudformation",
+      "dependsOn": [
+        {
+          "category": "auth",
+          "resourceName": "busbookingbb8b9b6c",
+          "attributes": [
+            "UserPoolId"
+          ]
+        }
+      ],
+      "output": {
+        "authConfig": {
+          "defaultAuthentication": {
+            "authenticationType": "AMAZON_COGNITO_USER_POOLS",
+            "userPoolConfig": {
+              "userPoolId": "authbusbookingbb8b9b6c"
+            }
+          },
+          "additionalAuthenticationProviders": []
+        },
+        "GraphQLAPIIdOutput": "5ammbieljfbhhihbkkj73jowgy",
+        "GraphQLAPIEndpointOutput": "https://33hfs3oz6zbqnf3wkwse3buii4.appsync-api.ap-south-1.amazonaws.com/graphql"
+      },
+      "providerMetadata": {
+        "s3TemplateURL": "https://s3.amazonaws.com/amplify-busbooking-dev-e2a8f-deployment/amplify-cfn-templates/api/cloudformation-template.json",
+        "logicalId": "apibusbooking"
+      },
+      "lastPushTimeStamp": "2025-06-19T16:18:36.559Z",
+      "lastPushDirHash": "iILXlM7Yr51fyc5ad8HAkChN4uM="
+    }
+  },
+  "auth": {
+    "busbookingbb8b9b6c": {
+      "customAuth": false,
+      "dependsOn": [],
+      "frontendAuthConfig": {
+        "mfaConfiguration": "OFF",
+        "mfaTypes": [
+          "SMS"
+        ],
+        "passwordProtectionSettings": {
+          "passwordPolicyMinLength": 8,
+          "passwordPolicyCharacters": []
+        },
+        "signupAttributes": [
+          "EMAIL"
+        ],
+        "socialProviders": [],
+        "usernameAttributes": [],
+        "verificationMechanisms": [
+          "EMAIL"
+        ]
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito",
+      "output": {
+        "UserPoolId": "ap-south-1_bgkDfuUs7",
+        "AppClientIDWeb": "7c9rclh321fkr6oquv7k04g4bh",
+        "AppClientID": "696vhs60llbta8091l4lhth0e7",
+        "IdentityPoolId": "ap-south-1:71106bf2-ca5f-4fbf-8ddb-45c111d3ef67",
+        "UserPoolArn": "arn:aws:cognito-idp:ap-south-1:396913730078:userpool/ap-south-1_bgkDfuUs7",
+        "IdentityPoolName": "busbookingbb8b9b6c_identitypool_bb8b9b6c__dev",
+        "UserPoolName": "busbookingbb8b9b6c_userpool_bb8b9b6c"
+      },
+      "lastPushTimeStamp": "2025-06-19T16:18:34.613Z",
+      "providerMetadata": {
+        "s3TemplateURL": "https://s3.amazonaws.com/amplify-busbooking-dev-e2a8f-deployment/amplify-cfn-templates/auth/busbookingbb8b9b6c-cloudformation-template.json",
+        "logicalId": "authbusbookingbb8b9b6c"
+      }
+    }
+  }
+}
